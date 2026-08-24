@@ -62,6 +62,8 @@ def demo_buffer_inseguro(num_threads=10, eventos_por_hilo=1_000):
 class TaskBufferInseguro:
     def __init__(self, total_tareas=2000):
         self.tasks = [f"Task-{i}" for i in range(total_tareas)]
+        self.errores = 0
+        self.lock_solo_para_contar_error = threading.Lock() 
         
     def get_task(self):
         if len(self.tasks) > 0:
